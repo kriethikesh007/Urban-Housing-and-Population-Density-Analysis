@@ -1,0 +1,34 @@
+PROBLEM STATEMENT 11
+Title: Urban Housing and Population Density Analysis System
+Problem Statement:
+Rapid urbanization in India has led to increasing population density, housing shortages,
+and strain on urban infrastructure. Census and urban development datasets provide
+valuable information, but they are not effectively analyzed to understand urban growth
+patterns and challenges.
+There is a need for a comprehensive data analysis platform that integrates population and
+housing datasets to study urbanization trends, density patterns, and infrastructure
+requirements. The system should emphasize exploratory data analysis (EDA) and
+visualization.
+following:
+Develop a Python-based web application using Django and MongoDB that performs the
+Analyze population density and housing data across cities
+Identify patterns in urban growth and migration
+Perform correlation analysis between population density and housing availability
+Detect regions with housing shortages
+Compare urban development trends across cities
+Generate insights to support urban planning
+Provide an interactive dashboard using Matplotlib/Plotly
+The system should provide meaningful insights into urban development challenges and
+support sustainable city planning.
+Dataset (Sample):
+· Census Data
+· Urban Development Dataset
+· Housing Dataset (Kaggle)
+SDG Mapping:
+SDG 11: Sustainable Cities and Communities
+Expected Outcome:
+· A web-based dashboard showing urban growth and housing trends
+· Identification of high-density and housing-deficient areas
+· Analytical insights into urbanization patterns
+.
+Support for city planning and infrastructure development

@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static dict_extras %}
+
+{% block title %}Urban Housing Dashboard | UrbanIQ{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <!-- data hook for JS: average density, housing ratio, high risk count -->
+        <div id="dashboard-data" data-avg-density="{{ summary.avg_density }}" data-avg-housing="{{ summary.avg_housing_ratio }}" data-high-risk="{{ summary.high_risk_count }}" style="display:none"></div>
+        <div class="dashboard-header">
+            <section class="hero-card">
+                <div class="hero-content">
+                    <p class="badge-pill">Urban Analytics · Census-backed planning insights</p>
+                    <h1 class="hero-title">Urban Housing and Population Density Analysis</h1>
+                    <p class="hero-copy">
+                        A modern city planning dashboard for urban teams and judges. It dynamically loads the census dataset, auto-detects key fields, estimates missing area values, and surfaces risk, migration, and housing stress insights with crisp visuals.
+                    </p>
+                    <div class="hero-meta">
+                        <span class="badge-pill">Rows: {{ metadata.rows }}</span>
+                        <span class="badge-pill">State field: {{ metadata.state_col }}</span>
+                        <span class="badge-pill">District field: {{ metadata.district_col }}</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <form class="filter-panel" method="get">
+            <div class="filter-group">
+                <label for="state">Select Division / State</label>
+                <select name="state" id="state">
+                    {% for state in states %}
+                        <option value="{{ state }}" {% if state == selected_state %}selected{% endif %}>{{ state }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="action-button" type="submit">Apply Filter</button>
+        </form>
+
+        <!-- Urban Stress Confidence & Recommendations -->
+        <section class="split-grid">
+            <article class="panel-card">
+                <h2>Urban Stress Confidence</h2>
+                <p class="panel-note">A derived score showing confidence in stress assessment across visible regions.</p>
+                <div style="display:flex;align-items:center;gap:16px;flex-direction:column;">
+                    <div style="width:100%;">
+                        <div class="progress-wrap" aria-hidden="true"><div id="stress-confidence-bar" class="progress-bar"></div></div>
+                        <div style="margin-top:10px;color:var(--text-muted);">Confidence: <strong id="stress-confidence-value">--</strong></div>
+                    </div>
+                    <div style="width:100%;text-align:left;">
+                        <div style="color:var(--text-muted);margin-top:6px;font-size:0.95rem">Higher values indicate stronger evidence of housing stress and density issues.</div>
+                    </div>
+                </div>
+            </article>
+            <article class="panel-card recommendations-panel">
+                <h2>Smart Planning Recommendations</h2>
+                <p class="panel-note">Decision-driven actions generated from the dataset to prioritize interventions.</p>
+                <div id="recommendation-list">
+                    <!-- populated by JS -->
+                </div>
+            </article>
+        </section>
+
+        <!-- Quick Risk Summary -->
+        <section class="chart-grid" style="grid-template-columns: 1fr; margin-bottom: 24px;">
+            <article class="panel-card">
+                <h2>Quick Risk Summary</h2>
+                <p class="panel-note">High / Medium / Low distribution and quick insights.</p>
+                <div id="pie-chart-container" style="width: 100%; height: 480px;"></div>
+                <script id="pie-chart-data" type="application/json">{{ pie_chart_json|safe }}</script>
+            </article>
+        </section>
+
+        <section class="statistics-grid">
+            <article class="stat-card">
+                <div class="metric-header">
+                    <span class="metric-title">Regions in View</span>
+                    <span class="metric-icon">🧭</span>
+                </div>
+                <div class="metric-value">{{ summary.total_regions }}</div>
+                <p class="metric-note">Number of districts currently included in the analysis.</p>
+            </article>
+            <article class="stat-card">
+                <div class="metric-header">
+                    <span class="metric-title">Average Density</span>
+                    <span class="metric-icon">📈</span>
+                </div>
+                <div class="metric-value">{{ summary.avg_density }}</div>
+                <p class="metric-note">Average people per unit area across selected regions.</p>
+            </article>
+            <article class="stat-card">
+                <div class="metric-header">
+                    <span class="metric-title">Average Housing Ratio</span>
+                    <span class="metric-icon">🏘️</span>
+                </div>
+                <div class="metric-value">{{ summary.avg_housing_ratio }}</div>
+                <p class="metric-note">Relative housing availability compared to population.</p>
+            </article>
+            <article class="stat-card">
+                <div class="metric-header">
+                    <span class="metric-title">High-Risk Regions</span>
+                    <span class="metric-icon">⚠️</span>
+                </div>
+                <div class="metric-value">{{ summary.high_risk_count }}</div>
+                <p class="metric-note">Count of districts flagged for urgent planning attention.</p>
+            </article>
+            <article class="stat-card">
+                <div class="metric-header">
+                    <span class="metric-title">Density-Housing Correlation</span>
+                    <span class="metric-icon">🔗</span>
+                </div>
+                <div class="metric-value">{{ summary.correlation_density_housing }}</div>
+                <p class="metric-note">How closely density and housing ratio move together.</p>
+            </article>
+        </section>
+
+        <section class="chart-grid">
+            <article class="panel-card">
+                <h2>Top High-Density Regions</h2>
+                {{ bar_chart|safe }}
+            </article>
+            <article class="panel-card">
+                <h2>Density vs Housing Ratio</h2>
+                {{ scatter_chart|safe }}
+            </article>
+        </section>
+
+        <section class="split-grid">
+            <article class="panel-card">
+                <h2>Top 5 High-Risk Regions</h2>
+                <div class="insight-grid">
+                    {% for row in top_risk_rows %}
+                        <div class="risk-card risk-{{ row.risk_level }}">
+                            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+                                <strong>{{ row|get_item:district_col }}</strong>
+                                <span class="risk-pill {{ row.risk_level }}">{{ row.risk_level }}</span>
+                            </div>
+                            <div class="risk-detail">{{ row|get_item:state_col }}</div>
+                            <div class="risk-detail">Density: <strong>{{ row.population_density }}</strong></div>
+                            <div class="risk-detail">Housing Ratio: <strong>{{ row.housing_ratio }}</strong></div>
+                            <div class="risk-detail">Stress Index: <strong>{{ row.housing_stress_index }}</strong></div>
+                            <div class="risk-detail">Migration: <strong>{{ row.migration_trend }}</strong></div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+            <article class="panel-card">
+                <h2>Planning Interpretation</h2>
+                <div class="insight-grid">
+                    <div class="risk-card risk-High">
+                        <strong class="risk-label-high">High Risk</strong>
+                        <div class="risk-detail">Dense settlement with weaker housing availability. These regions need faster housing supply, infrastructure upgrades, and service capacity planning.</div>
+                    </div>
+                    <div class="risk-card risk-Medium">
+                        <strong class="risk-label-medium">Medium Risk</strong>
+                        <div class="risk-detail">Moderate density or moderate housing stress. These districts should be monitored for future crowding and targeted support.</div>
+                    </div>
+                    <div class="risk-card risk-Low">
+                        <strong class="risk-label-low">Low Risk</strong>
+                        <div class="risk-detail">Balanced housing and manageable density. These districts are relatively stable and suited for long-term planning consistency.</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="table-panel">
+            <h2>District-Level Urban Planning Table</h2>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>{{ state_col }}</th>
+                            <th>{{ district_col }}</th>
+                            <th>Density</th>
+                            <th>Housing Ratio</th>
+                            <th>Stress Index</th>
+                            <th>Risk</th>
+                            <th>Migration</th>
+                            <th>Insight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in table_rows %}
+                            <tr class="row-risk-{{ row.risk_level }}">
+                                <td>{{ row|get_item:state_col }}</td>
+                                <td>{{ row|get_item:district_col }}</td>
+                                <td>{{ row.population_density }}</td>
+                                <td>{{ row.housing_ratio }}</td>
+                                <td>{{ row.housing_stress_index }}</td>
+                                <td><span class="risk-pill {{ row.risk_level }}">{{ row.risk_level }}</span></td>
+                                <td>{{ row.migration_trend }}</td>
+                                <td>{{ row.insight }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

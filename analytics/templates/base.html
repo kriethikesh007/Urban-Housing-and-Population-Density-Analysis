@@ -1,0 +1,335 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UrbanIQ | Housing & Population Analysis{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <style>
+        /* ===== Navbar & Base Layout ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(15, 23, 42, 0.82);
+            border-color: rgba(30, 41, 59, 0.8);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-500, #2563eb);
+            border-bottom-color: var(--primary-500, #2563eb);
+        }
+
+        body.dark-mode .nav-link:hover,
+        body.dark-mode .nav-link.active {
+            color: #60a5fa;
+            border-bottom-color: #60a5fa;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: 2px solid var(--border);
+            font-size: 1.15rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+            color: var(--text);
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .theme-toggle-btn {
+            border-color: #334155;
+        }
+
+        body.dark-mode .theme-toggle-btn:hover {
+            background: rgba(96, 165, 250, 0.1);
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .user-profile {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .user-profile:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-mode .user-profile:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .username {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            min-width: 180px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            z-index: 1001;
+        }
+
+        body.dark-mode .dropdown-content {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 18px;
+            display: block;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: background 0.15s;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        body.dark-mode .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .logout-btn {
+            color: #ef4444 !important;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            animation: fadeIn 0.45s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hide navbar on login page */
+        body.login-page .navbar {
+            display: none;
+        }
+
+        body.login-page {
+            padding-top: 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-center {
+                display: none;
+            }
+
+            .username {
+                display: none;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    {% if user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="logo-text">UrbanIQ</span>
+        </div>
+
+        <div class="nav-center">
+            <a href="{% url 'dashboard' %}" class="nav-link active">Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="nav-link">Insights</a>
+            <a href="{% url 'dashboard' %}" class="nav-link">Regions</a>
+        </div>
+
+        <div class="nav-right">
+            <button id="global-theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+                <span class="icon">🌙</span>
+            </button>
+
+            <div class="dropdown">
+                <div class="user-profile">
+                    <div class="user-avatar">{{ user.username|first|upper }}</div>
+                    <span class="username">{{ user.username }}</span>
+                </div>
+                <div class="dropdown-content">
+                    <a href="#" class="dropdown-item">Profile Settings</a>
+                    <a href="{% url 'logout' %}" class="dropdown-item logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        // === Global Theme Management ===
+        (function () {
+            const body = document.body;
+            const themeBtn = document.getElementById('global-theme-toggle');
+
+            // Determine initial theme: localStorage > system preference
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                body.classList.add('dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+            }
+
+            // Update toggle icon based on current state
+            function updateIcon() {
+                if (!themeBtn) return;
+                const isDark = body.classList.contains('dark-mode');
+                themeBtn.querySelector('.icon').textContent = isDark ? '☀️' : '🌙';
+            }
+            updateIcon();
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    body.classList.toggle('dark-mode');
+                    const isDark = body.classList.contains('dark-mode');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    document.cookie = `theme=${isDark ? 'dark' : 'light'}; path=/; max-age=31536000; SameSite=Lax`;
+                    updateIcon();
+
+                    // Animate the button
+                    themeBtn.animate(
+                        [{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }],
+                        { duration: 280 }
+                    );
+
+                    // Dispatch event for Plotly charts and other listeners
+                    window.dispatchEvent(new Event('themeChanged'));
+                });
+            }
+        })();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

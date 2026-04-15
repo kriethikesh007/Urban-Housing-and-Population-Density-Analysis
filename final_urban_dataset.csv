@@ -1,0 +1,65 @@
+division,district,population,households,area,density,housing_ratio,risk,migration,insight
+Barishal,Barguna,1010531,255390,719,1405.4673157162727,0.2527285159980248,Medium,High In-Migration,Barguna shows moderate urban pressure.
+Khulna,Bagerhat,1613076,408840,114,14149.78947368421,0.2534536500450072,Medium,High In-Migration,Bagerhat shows moderate urban pressure.
+Barishal,Barishal,2570446,629626,658,3906.452887537994,0.24494815296645017,High,High In-Migration,Barishal is overcrowded with housing shortage.
+Barishal,Bhola,1932518,449057,332,5820.8373493975905,0.2323688576251295,High,High In-Migration,Bhola is overcrowded with housing shortage.
+Barishal,Jhalokati,661160,162401,288,2295.6944444444443,0.24563040716316775,High,High In-Migration,Jhalokati is overcrowded with housing shortage.
+Chattogram,Bandarban,481106,106155,248,1939.9435483870968,0.22064784060061607,High,High In-Migration,Bandarban is overcrowded with housing shortage.
+Barishal,Patuakhali,1727254,424743,728,2372.6016483516482,0.2459065082495105,High,High In-Migration,Patuakhali is overcrowded with housing shortage.
+Barishal,Pirojpur,1198195,298490,237,5055.675105485232,0.2491163792204107,High,High In-Migration,Pirojpur is overcrowded with housing shortage.
+Chattogram,Brahmanbaria,3306563,712578,631,5240.1949286846275,0.21550413526069215,High,High In-Migration,Brahmanbaria is overcrowded with housing shortage.
+Chattogram,Chandpur,2635748,635431,230,11459.773913043478,0.24108184849234449,High,High In-Migration,Chandpur is overcrowded with housing shortage.
+Rajshahi,Bogura,3734297,1025200,464,8048.053879310345,0.27453627818033755,Medium,High In-Migration,Bogura shows moderate urban pressure.
+Chattogram,Chattogram,9169465,2143909,433,21176.5935334873,0.23380960612205837,High,High In-Migration,Chattogram is overcrowded with housing shortage.
+Chattogram,Cumilla,2823268,587114,650,4343.489230769231,0.20795546154314787,High,High In-Migration,Cumilla is overcrowded with housing shortage.
+Chattogram,Cox's Bazar,6212216,1407368,387,16052.237726098192,0.22654846515317562,High,High In-Migration,Cox's Bazar is overcrowded with housing shortage.
+Chattogram,Feni,1648896,377164,693,2379.3593073593074,0.22873728846452415,High,High In-Migration,Feni is overcrowded with housing shortage.
+Chattogram,Khagrachhari,714119,169526,299,2388.3578595317726,0.23739180724781164,High,High In-Migration,Khagrachhari is overcrowded with housing shortage.
+Chattogram,Lakshmipur,1937948,459344,323,5999.839009287925,0.23702596767302322,High,High In-Migration,Lakshmipur is overcrowded with housing shortage.
+Khulna,Chuadanga,1234054,326714,139,8878.086330935252,0.2647485442290208,Medium,High In-Migration,Chuadanga shows moderate urban pressure.
+Chattogram,Noakhali,3625442,776070,385,9416.732467532467,0.21406217503962274,High,High In-Migration,Noakhali is overcrowded with housing shortage.
+Chattogram,Rangamati,647586,153482,736,879.8722826086956,0.23700635900096667,High,High In-Migration,Rangamati is overcrowded with housing shortage.
+Dhaka,Dhaka,14734701,4035241,146,100922.6095890411,0.27385971388221586,Medium,High In-Migration,Dhaka shows moderate urban pressure.
+Dhaka,Faridpur,2162879,525877,103,20998.825242718445,0.24313750329999967,High,High In-Migration,Faridpur is overcrowded with housing shortage.
+Dhaka,Gazipur,5263450,1579781,535,9838.224299065421,0.3001417321338666,Medium,High In-Migration,Gazipur shows moderate urban pressure.
+Dhaka,Gopalganj,1295057,308710,208,6226.235576923077,0.238375608177864,High,High In-Migration,Gopalganj is overcrowded with housing shortage.
+Dhaka,Kishoreganj,3267626,760952,623,5244.9855537720705,0.23287610026361646,High,High In-Migration,Kishoreganj is overcrowded with housing shortage.
+Dhaka,Madaripur,1293027,313273,446,2899.163677130045,0.242278776854621,High,High In-Migration,Madaripur is overcrowded with housing shortage.
+Rangpur,Dinajpur,3315236,836977,145,22863.696551724137,0.25246377633447514,Medium,High In-Migration,Dinajpur shows moderate urban pressure.
+Dhaka,Manikganj,1558025,393524,504,3091.3194444444443,0.2525787455271899,Medium,High In-Migration,Manikganj shows moderate urban pressure.
+Dhaka,Munshiganj,1625416,399631,310,5243.2774193548385,0.245863828090778,High,High In-Migration,Munshiganj is overcrowded with housing shortage.
+Rajshahi,Chapainababganj,956431,269905,259,3692.7837837837837,0.2822001796261309,Medium,High In-Migration,Chapainababganj shows moderate urban pressure.
+Dhaka,Narayanganj,3909138,1023175,110,35537.61818181818,0.2617392888150789,Medium,High In-Migration,Narayanganj shows moderate urban pressure.
+Dhaka,Narsingdi,2584452,621511,574,4502.529616724739,0.2404807672961231,High,High In-Migration,Narsingdi is overcrowded with housing shortage.
+Dhaka,Rajbari,1189818,295216,680,1749.7323529411765,0.24811861982252748,High,High In-Migration,Rajbari is overcrowded with housing shortage.
+Dhaka,Shariatpur,1294562,308964,571,2267.183887915937,0.23866296090878614,High,High In-Migration,Shariatpur is overcrowded with housing shortage.
+Rangpur,Gaibandha,2562233,700288,333,7694.393393393393,0.27331159968667956,Medium,High In-Migration,Gaibandha shows moderate urban pressure.
+Dhaka,Tangail,4037608,1061746,513,7870.58089668616,0.2629641114243879,Medium,High In-Migration,Tangail shows moderate urban pressure.
+Khulna,Jashore,3076144,798032,101,30456.871287128713,0.25942608668514866,Medium,High In-Migration,Jashore shows moderate urban pressure.
+Khulna,Jhenaidah,2005849,519295,270,7429.07037037037,0.2588903750980258,Medium,High In-Migration,Jhenaidah shows moderate urban pressure.
+Sylhet,Habiganj,2358886,491884,197,11974.040609137055,0.20852385405653345,High,High In-Migration,Habiganj is overcrowded with housing shortage.
+Khulna,Khulna,2613385,670861,653,4002.1209800918837,0.2567019402039883,Medium,High In-Migration,Khulna shows moderate urban pressure.
+Khulna,Kushtia,2149692,565339,124,17336.225806451614,0.26298604637315487,Medium,High In-Migration,Kushtia shows moderate urban pressure.
+Mymensingh,Jamalpur,2499738,652047,282,8864.31914893617,0.2608461366751236,Medium,High In-Migration,Jamalpur shows moderate urban pressure.
+Khulna,Magura,1033115,254154,422,2448.1398104265404,0.2460074628671542,High,High In-Migration,Magura is overcrowded with housing shortage.
+Khulna,Meherpur,705356,195322,667,1057.505247376312,0.276912651200245,Medium,High In-Migration,Meherpur shows moderate urban pressure.
+Khulna,Narail,788671,195660,199,3963.170854271357,0.2480882395827918,High,High In-Migration,Narail is overcrowded with housing shortage.
+Khulna,Satkhira,2196582,566752,634,3464.640378548896,0.2580154075741311,Medium,High In-Migration,Satkhira shows moderate urban pressure.
+Mymensingh,Mymensingh,5899005,1460904,590,9998.313559322034,0.24765261260161672,High,High In-Migration,Mymensingh is overcrowded with housing shortage.
+Rajshahi,Joypurhat,2784599,765457,600,4640.998333333333,0.2748894903718632,Medium,High In-Migration,Joypurhat shows moderate urban pressure.
+Mymensingh,Netrakona,2324853,548443,276,8423.380434782608,0.23590437761011127,High,High In-Migration,Netrakona is overcrowded with housing shortage.
+Mymensingh,Sherpur,1501853,396149,740,2029.531081081081,0.26377348515467225,Medium,High In-Migration,Sherpur shows moderate urban pressure.
+Rajshahi,Naogaon,1859922,501957,551,3375.5390199637022,0.26988067241529484,Medium,High In-Migration,Naogaon shows moderate urban pressure.
+Rajshahi,Natore,1835528,448028,663,2768.518853695324,0.24408671510322916,High,High In-Migration,Natore is overcrowded with housing shortage.
+Rangpur,Kurigram,2329160,605722,577,4036.672443674177,0.26006027924230196,Medium,High In-Migration,Kurigram shows moderate urban pressure.
+Rajshahi,Pabna,2909624,743558,575,5060.215652173913,0.255551232736601,Medium,High In-Migration,Pabna shows moderate urban pressure.
+Rajshahi,Rajshahi,2915009,775245,678,4299.423303834808,0.2659494361766979,Medium,High In-Migration,Rajshahi shows moderate urban pressure.
+Rangpur,Lalmonirhat,1428406,342028,557,2564.463195691203,0.23944732800058247,High,High In-Migration,Lalmonirhat is overcrowded with housing shortage.
+Rajshahi,Sirajganj,3357706,842308,789,4255.647655259822,0.250858175194612,Medium,High In-Migration,Sirajganj shows moderate urban pressure.
+Sylhet,Moulvibazar,2123447,446356,794,2674.366498740554,0.21020350401964352,High,High In-Migration,Moulvibazar is overcrowded with housing shortage.
+Rangpur,Nilphamari,2092568,505605,136,15386.529411764706,0.2416193882349343,High,High In-Migration,Nilphamari is overcrowded with housing shortage.
+Rangpur,Panchagarh,1179843,281627,177,6665.779661016949,0.2386987082179578,High,High In-Migration,Panchagarh is overcrowded with housing shortage.
+Rangpur,Rangpur,3169614,834307,637,4975.846153846154,0.26322037951624394,Medium,High In-Migration,Rangpur shows moderate urban pressure.
+Rangpur,Thakurgaon,1533895,382400,325,4719.676923076923,0.249299984679525,High,High In-Migration,Thakurgaon is overcrowded with housing shortage.
+Sylhet,Sunamganj,2695496,528550,716,3764.6592178770948,0.19608636035816784,High,High In-Migration,Sunamganj is overcrowded with housing shortage.
+Sylhet,Sylhet,3857123,746854,314,12283.831210191083,0.19362981164977108,High,High In-Migration,Sylhet is overcrowded with housing shortage.
